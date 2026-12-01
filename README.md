@@ -23,10 +23,10 @@ Visually, the two band structures are nearly identical — same gap, same energy
 
 The two circles differ in whether they enclose the red dot (the origin) — the trivial case's loop stays entirely to one side, while the topological case's loop wraps completely around it.
 
-![Logistic regression](figures/)
+![Logistic regression](figures/LogisticRegression.png)
 
-I trained a logistic regression classifier on 2000 labeled (t1, t2) samples, split 80/20 into training and test sets. I chose a simple model because there are only two phases and the boundary between them is a straight line, so a more complex model wasn't needed. On the 400 held-out test points the classifier reached an accuracy of 0.995, meaning 398 were classified correctly.
+I trained a logistic regression classifier on 2000 labeled (t1, t2) samples, split 80/20 into training and test sets. I chose a simple model because there are only two phases and the boundary between them is a straight line, so a more complex model wasn't needed. On the 400 held-out test points the classifier reached an accuracy of 0.9875, meaning 395 were classified correctly.
 
-Without being given the winding number or any physics, the model recovered the phase boundary from labeled examples alone: its learned boundary (the shaded regions) lies almost exactly on the true line t1 = t2 (the dashed line). The errors occur only extremely close to that line. Because the learned boundary is very slightly off the true diagonal, points where t1 and t2 are nearly equal, such as t1 ≈ [your value], t2 ≈ [your value], can land on the wrong side of it.
+Without being given the winding number or any physics, the model recovered the phase boundary from labeled examples alone: its learned boundary (the shaded regions) lies almost exactly on the true line t1 = t2 (the dashed line). The errors occur only extremely close to that line. Because the learned boundary is very slightly off the true diagonal, points where t1 and t2 are nearly equal, such as t1 ≈ 1.202311, t2 ≈ 1.210850, can land on the wrong side of it.
 
 This model was trained and tested only on clean data, which is why the next section tests it under disorder.
