@@ -39,4 +39,4 @@ This model was trained and tested only on clean data, which is why the next sect
  
  This test applies noise to t1 and t2 as a whole, which is a simplified version of real disorder, where each bond in the chain varies independently. Large noise can also push values outside the range 0 to 2 that the model was trained on. Because the noise is not seeded, the exact numbers change slightly between runs.
 
-![Disorder robustness](figures/disorder_robustness.png)
+![Disorder robustness](figures/Disorder_robustness.png)
