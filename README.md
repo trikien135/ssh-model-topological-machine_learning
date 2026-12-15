@@ -31,7 +31,12 @@ Without being given the winding number or any physics, the model recovered the p
 
 This model was trained and tested only on clean data, which is why the next section tests it under disorder.
 
-To test whether the classifier still works near the phase transition, where the two phases are hardest to tell apart, I placed 300 points exactly on the boundary (t1 = t2). I then added random noise to t1 and t2 separately, with standard deviation σ from 0 to 0.3. The model was trained only on clean data, so it had never seen this noise. For each noisy point, I recomputed the true label with my winding_number function and compared it to the model's prediction.
-Accuracy [rises quickly / falls / stays flat] as noise increases. At σ = 0.01 it is [your number], at σ = 0.05 it is [your number], and from σ = 0.1 to 0.3 it stays between [lowest] and [highest]. The classifier is not breaking down under disorder. It struggles only when points are almost exactly on the transition, and it recovers as soon as they move slightly away.
-At σ = 0 accuracy is only [your number], but this point does not measure the model's quality. With no noise, every point sits exactly on t1 = t2, where the winding number is exactly 0.5, and Python's round() turns 0.5 into 0 for all of them. The model's boundary is slightly off the diagonal, so it predicts a mix of 0 and 1, and the two disagree.
-This test applies noise to t1 and t2 as a whole, which is a simplified version of real disorder, where each bond in the chain varies independently. Large noise can also push values outside the range 0 to 2 that the model was trained on. Because the noise is not seeded, the exact numbers change slightly between runs.
+ To test whether the classifier still works near the phase transition, where the two phases are hardest to tell apart, I placed 300 points exactly on the boundary (t1 = t2). I then added random noise to t1 and t2 separately, with standard deviation σ from 0 to 0.3. The model was trained only on clean data, so it had never seen this noise. For each noisy point, I recomputed the true label with my winding_number function and compared it to the model's prediction.
+ 
+ Accuracy rises than fall down slightly as noise increases. At σ = 0.01 it is 0.863, at σ = 0.05 it is 0.967, and from σ = 0.1 to 0.3 it stays between 0.977 and 0.993. The classifier is not breaking down under disorder. It struggles only when points are almost exactly on the transition, and it recovers as soon as they move slightly away.
+ 
+ At σ = 0 accuracy is only 0.580, but this point does not measure the model's quality. With no noise, every point sits exactly on t1 = t2, where the winding number is exactly 0.5, and Python's round() turns 0.5 into 0 for all of them. The model's boundary is slightly off the diagonal, so it predicts a mix of 0 and 1, and the two disagree.
+ 
+ This test applies noise to t1 and t2 as a whole, which is a simplified version of real disorder, where each bond in the chain varies independently. Large noise can also push values outside the range 0 to 2 that the model was trained on. Because the noise is not seeded, the exact numbers change slightly between runs.
+
+![Disorder robustness](figures/disorder_robustness.png)
